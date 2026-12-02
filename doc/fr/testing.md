@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=3c8ad6bcd73e51be8484b56c7ab5af2f61699436aa1c4a32e3be204027fc6485 -->
+<!-- phil-dev source-sha256=dd3bdc6c7ad2091d7913a82e53db58722f5d9c3737a4584afdd11fc4d5ab43cf -->
 # Tests
 
 ```sh
@@ -8,7 +8,7 @@ cd packages/reactions-bundle && node --import ./tests/js/register.mjs --test tes
 
 | Suite | Ce qu'elle couvre |
 |---|---|
-| `tests/Unit` | Le domaine, le catalogue, réagir et retirer, ce que voit celui qui regarde, les stockages selon un même contrat sur SQLite en mémoire, la garde, le contrôleur, le composant, les adaptateurs et la configuration |
+| `tests/Unit` | Le domaine, le catalogue, réagir et retirer, ce que voit celui qui regarde, les stockages selon un même contrat sur SQLite en mémoire, l'effacement relu dans les lignes brutes par `AssertsRawErasure` de phil/privacy-bundle, la garde, le contrôleur, le composant, les adaptateurs et la configuration |
 | `tests/Functional` | Un noyau avec les recettes de chaque kit copiées là où le ferait le Toolkit, dans un sous-répertoire ou non, et le stockage Doctrine sur un fichier SQLite à lui : la page, les simples formulaires, la signature, la liste des noms et le Live Component ; avec AssetMapperBundle et StimulusBundle, la table des contrôleurs que compile StimulusBundle, les deux contrôleurs chargés paresseusement |
 | `tests/js` | Les contrôleurs Stimulus sous l'exécuteur de tests de Node |
 | `tests/Benchmark` | Une page de 20 contenus lus en un lot, puis dessinés par le composant entier dans un noyau réinitialisé entre deux requêtes |
@@ -21,7 +21,8 @@ vidé entre deux. Un test qui réagit, puis relit la page, emploie le stockage D
 ## Dans un navigateur
 
 La suite du navigateur s'exécute à part des autres, avec le chromedriver du système et une version de Stimulus nommée par
-`PHIL_STIMULUS_JS` ; elle est sautée sans lui :
+`PHIL_STIMULUS_JS`, absolue ou relative au répertoire de travail ; elle est sautée sans lui. Dans le monodépôt,
+`composer test:browser` nomme la version qu'installe la suite navigateur du kit. À la main :
 
 ```sh
 PHIL_STIMULUS_JS=node_modules/@hotwired/stimulus/dist/stimulus.js \
