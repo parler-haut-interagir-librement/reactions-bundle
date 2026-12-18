@@ -32,8 +32,8 @@ final class ReactionsBundleTest extends WebTestCase
      */
     public static function kits(): iterable
     {
-        yield 'PHIL UX in a subdirectory' => ['ux-kit', 'ui'];
-        yield 'PHIL UX' => ['ux-kit', ''];
+        yield 'PHIL UX in a subdirectory' => ['ux-kit-bundle', 'ui'];
+        yield 'PHIL UX' => ['ux-kit-bundle', ''];
         yield 'Shadcn in a subdirectory' => ['ux-kit-shadcn', 'ui'];
     }
 
@@ -99,7 +99,7 @@ final class ReactionsBundleTest extends WebTestCase
 
     public function testAPrivateReactionIsNeverCounted(): void
     {
-        $client = $this->client('ux-kit', 'ui', 'ada');
+        $client = $this->client('ux-kit-bundle', 'ui', 'ada');
         $client->submit($this->page($client)->filter('button[value=not_useful]')->first()->form());
         self::assertResponseRedirects();
 
@@ -115,7 +115,7 @@ final class ReactionsBundleTest extends WebTestCase
 
     public function testTheForeignSignatureIsRefused(): void
     {
-        $client = $this->client('ux-kit', 'ui', 'ada');
+        $client = $this->client('ux-kit-bundle', 'ui', 'ada');
         $form = $this->page($client)->filter('button[value=like]')->first()->form();
         $action = str_replace('article%3A1', 'article%3A2', $form->getUri());
 
@@ -127,7 +127,7 @@ final class ReactionsBundleTest extends WebTestCase
 
     public function testTheLiveComponent(): void
     {
-        $client = $this->client('ux-kit', 'ui', 'ada');
+        $client = $this->client('ux-kit-bundle', 'ui', 'ada');
         $component = $this->live($client);
 
         self::assertSame('article:1', $this->component($component)->content);
@@ -147,7 +147,7 @@ final class ReactionsBundleTest extends WebTestCase
      */
     public function testTheNamesAreAListInTheLanguageOfThePage(): void
     {
-        $client = $this->client('ux-kit', 'ui', 'ada');
+        $client = $this->client('ux-kit-bundle', 'ui', 'ada');
         foreach (['ada', 'linus'] as $member) {
             $client->setServerParameter('HTTP_X_MEMBER', $member);
             $client->submit($this->page($client)->filter('button[value=like]')->first()->form());
@@ -157,9 +157,25 @@ final class ReactionsBundleTest extends WebTestCase
         self::assertSame('J’aime : Ada et Linus', $this->page($client)->filter('.phil-reactions__names li')->first()->text());
     }
 
+    /**
+     * The loop of the README: each component named by its key rather than its position, which a parent Live Component
+     * keeps from one render to the next whatever the order of the list.
+     */
+    public function testEachComponentOfALoopIsNamedByItsKey(): void
+    {
+        $client = $this->client('ux-kit-bundle', 'ui', 'ada');
+        $client->request('GET', '/articles');
+        self::assertResponseIsSuccessful();
+
+        $ids = $client->getCrawler()->filter('[data-controller~=live]')->each(static fn (Crawler $component): ?string => $component->attr('id'));
+        self::assertCount(2, $ids);
+        self::assertMatchesRegularExpression('/^live-\d+-1$/', (string) $ids[0]);
+        self::assertMatchesRegularExpression('/^live-\d+-2$/', (string) $ids[1]);
+    }
+
     public function testTheSubdirectoryIsTakenFromTheToolkit(): void
     {
-        $client = $this->client('ux-kit', 'ui', 'ada');
+        $client = $this->client('ux-kit-bundle', 'ui', 'ada');
         $kit = $client->getContainer()->get(KitComponents::class);
         $this->assertInstanceOf(KitComponents::class, $kit);
 
@@ -168,7 +184,7 @@ final class ReactionsBundleTest extends WebTestCase
 
     public function testSeveralReactionsUpToTheCapWithoutJavaScript(): void
     {
-        $client = $this->client('ux-kit', 'ui', 'ada', 2);
+        $client = $this->client('ux-kit-bundle', 'ui', 'ada', 2);
         $first = $this->page($client)->filter('.phil-reactions')->first();
         self::assertCount(0, $first->filter('.phil-reactions__full'));
 

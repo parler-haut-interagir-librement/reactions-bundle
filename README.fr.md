@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=8ea16dc7b2e901912a09b5c67ebf1854c525c4f8d1e1a24553c6a7b162745a13 -->
+<!-- phil-dev source-sha256=c081328dc5db3e276bff28d98ccadd9fe5bb13fd16fc47810193b5a22e49c78d -->
 # phil/reactions-bundle
 
 **Des réactions à n'importe quel contenu pour les applications Symfony, sous forme de Live Component qui fonctionne
@@ -52,8 +52,8 @@ recherche et le clavier par Stimulus. Les services ne gardent rien entre deux re
 
 ```sh
 composer require phil/reactions-bundle
-php bin/console ux:install reaction-button --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install reaction-picker --kit=github.com/parler-haut-interagir-librement/ux-kit
+php bin/console ux:install reaction-button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install reaction-picker --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 ```yaml
@@ -87,13 +87,13 @@ final class ReactionVoter extends Voter
 ```twig
 {{ reactions_preload(articles|map(article => 'article:' ~ article.id)) }}
 {% for article in articles %}
-    <twig:PhilReactions content="article:{{ article.id }}" />
+    <twig:PhilReactions content="article:{{ article.id }}" key="{{ article.id }}" />
 {% endfor %}
 ```
 
 ## Prérequis
 
-PHP 8.5 ou plus récent avec `ext-intl`, Symfony 8.2 ou plus récent, Live Component de Symfony UX 3.8.1 ou plus récent,
+PHP 8.5 ou plus récent avec `ext-intl`, Symfony 8.2.2 ou plus récent, Live Component de Symfony UX 3.9.1 ou plus récent,
 twig/intl-extra, Doctrine DBAL 4.5 et ORM 3.7. Symfony Security, Messenger, AssetMapper, `phil/media-bundle`,
 `phil/settings-bundle` et `phil/privacy-bundle` sont facultatifs.
 

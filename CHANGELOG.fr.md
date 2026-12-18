@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=257625a02e5f0db88dcd79fa185ce2e301b18c2b79aff4e42d891f3ff7a00e66 -->
+<!-- phil-dev source-sha256=41869417bd52c792e6947af914214d5fb9cbab4796bda69e13bb36ba3c71fc30 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,29 @@
 Tous les changements notables de `phil/reactions-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.5-alpha - 2026-12-18
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/ux-kit-bundle`, le nouveau nom de `phil/ux-kit`, que les suggestions
+  nomment aussi.
+
+### Sécurité
+
+- Exige `symfony/ux-twig-component` en 3.9.1 : la version de sécurité de Symfony UX du 2026-12-16 l'associe au
+  `symfony/ux-live-component` corrigé, qui l'exige, et les versions antérieures ne sont plus acceptées.
+  `symfony/ux-twig-component` n'a pas d'avis propre ; les avis de `symfony/ux-live-component` qu'il accompagne :
+  `CVE-2026-152708`, `CVE-2026-152709`, `CVE-2026-152722`, `CVE-2026-152727`, `CVE-2026-152733`, `CVE-2026-152734` et
+  `CVE-2026-153407`.
+- Refuse `symfony/security-core` avant la 8.2.2 quand il est installé : le paquet s'en sert à l'exécution quand
+  l'application l'a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions
+  antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/security-core` `CVE-2026-149612`,
+  `CVE-2026-151742` et `CVE-2026-149627`.
+- Le README et la page du composant montrent `PhilReactions` dans une boucle avec une `key`, l'identifiant de son
+  contenu : sans elle, un Live Component parent nomme chaque enfant par sa position, l'identifiant auquel la somme de
+  contrôle de ses propriétés est liée depuis `symfony/ux-live-component` 3.9.1 (`CVE-2026-152722`), et une position
+  tient un autre contenu une fois la liste changée.
 
 ## 0.1.4-alpha - 2026-12-16
 

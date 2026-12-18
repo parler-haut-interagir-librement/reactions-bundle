@@ -51,8 +51,8 @@ services hold nothing between two requests of a worker.
 
 ```sh
 composer require phil/reactions-bundle
-php bin/console ux:install reaction-button --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install reaction-picker --kit=github.com/parler-haut-interagir-librement/ux-kit
+php bin/console ux:install reaction-button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install reaction-picker --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 ```yaml
@@ -86,13 +86,13 @@ final class ReactionVoter extends Voter
 ```twig
 {{ reactions_preload(articles|map(article => 'article:' ~ article.id)) }}
 {% for article in articles %}
-    <twig:PhilReactions content="article:{{ article.id }}" />
+    <twig:PhilReactions content="article:{{ article.id }}" key="{{ article.id }}" />
 {% endfor %}
 ```
 
 ## Requirements
 
-PHP 8.5 or later with `ext-intl`, Symfony 8.2 or later, Symfony UX Live Component 3.8.1 or later, twig/intl-extra,
+PHP 8.5 or later with `ext-intl`, Symfony 8.2.2 or later, Symfony UX Live Component 3.9.1 or later, twig/intl-extra,
 Doctrine DBAL 4.5 and ORM 3.7. Symfony Security, Messenger, AssetMapper, `phil/media-bundle`, `phil/settings-bundle`
 and `phil/privacy-bundle` are optional.
 

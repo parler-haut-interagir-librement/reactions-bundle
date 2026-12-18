@@ -2,10 +2,10 @@
 
 ## Requirements
 
-PHP 8.5 or later with `ext-intl`, Symfony 8.2 or later, Symfony UX Live Component 3.8.1 and Twig Component 3.8 or later,
-Doctrine DBAL 4.5 and ORM 3.7, and twig/intl-extra, whose `format_list` writes the names of those who reacted in the
-language of the page. The bundle registers the extension of twig/intl-extra itself, unless TwigExtraBundle is there to
-register it. FrameworkBundle's CSRF protection has to be on: the container stops with a message that says so
+PHP 8.5 or later with `ext-intl`, Symfony 8.2.2 or later, Symfony UX Live Component 3.9.1 and Twig Component 3.8 or
+later, Doctrine DBAL 4.5 and ORM 3.7, and twig/intl-extra, whose `format_list` writes the names of those who reacted in
+the language of the page. The bundle registers the extension of twig/intl-extra itself, unless TwigExtraBundle is there
+to register it. FrameworkBundle's CSRF protection has to be on: the container stops with a message that says so
 otherwise. The token is stateless and needs no session.
 
 ## The Flex recipe
@@ -51,8 +51,8 @@ The templates of the bundle draw the buttons with two recipes of the kit, instal
 UX Toolkit and nothing rendered from `vendor/`:
 
 ```sh
-php bin/console ux:install reaction-button --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install reaction-picker --kit=github.com/parler-haut-interagir-librement/ux-kit
+php bin/console ux:install reaction-button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install reaction-picker --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 The kit `github.com/parler-haut-interagir-librement/ux-kit-shadcn` has the same recipes for Tailwind. The components

@@ -31,7 +31,7 @@ final class TestKernel extends Kernel implements CompilerPassInterface
     public function __construct(
         string $environment,
         bool $debug,
-        private readonly string $kit = 'ux-kit',
+        private readonly string $kit = 'ux-kit-bundle',
         private readonly string $subdirectory = 'ui',
         private readonly int $perMember = 1,
         private readonly ?string $assetProjectDir = null,
@@ -166,5 +166,6 @@ final class TestKernel extends Kernel implements CompilerPassInterface
         $routes->import(__DIR__.'/../../../config/routes.php')->prefix('/_reactions');
         $routes->import('@LiveComponentBundle/config/routes.php')->prefix('/_components');
         $routes->add('page', '/article')->controller(PageController::class);
+        $routes->add('articles', '/articles')->controller([PageController::class, 'articles']);
     }
 }

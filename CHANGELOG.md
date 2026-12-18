@@ -6,6 +6,27 @@ All notable changes to `phil/reactions-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.5-alpha - 2026-12-18
+
+### Changed
+
+- The development requirements take `phil/ux-kit-bundle`, the new name of `phil/ux-kit`, which the suggestions name too.
+
+### Security
+
+- Requires `symfony/ux-twig-component` 3.9.1: the security release of Symfony UX of 2026-12-16 pairs it with the patched
+  `symfony/ux-live-component`, which requires it, and earlier versions are no longer accepted.
+  `symfony/ux-twig-component` has no advisory of its own; the advisories of `symfony/ux-live-component` it goes with:
+  `CVE-2026-152708`, `CVE-2026-152709`, `CVE-2026-152722`, `CVE-2026-152727`, `CVE-2026-152733`, `CVE-2026-152734` and
+  `CVE-2026-153407`.
+- Refuses `symfony/security-core` before 8.2.2 when installed: the package runs it when the application has it, and the
+  security releases of Symfony of 2026-12-16 fix the advisories on the earlier versions, which are no longer accepted.
+  The advisories fixed: `symfony/security-core` `CVE-2026-149612`, `CVE-2026-151742` and `CVE-2026-149627`.
+- The README and the page of the component show `PhilReactions` in a loop with a `key`, the identifier of its content:
+  without it, a parent Live Component names each child by its position, the identifier the checksum of its props is
+  bound to since `symfony/ux-live-component` 3.9.1 (`CVE-2026-152722`), and a position holds another content once the
+  list changes.
+
 ## 0.1.4-alpha - 2026-12-16
 
 ### Changed
