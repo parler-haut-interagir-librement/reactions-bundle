@@ -40,16 +40,16 @@
         "symfony/ux-live-component": "^3.9.1",
         "symfony/ux-twig-component": "^3.9.1",
         "twig/intl-extra": "^3.31",
-        "twig/twig": "^3.31.1"
+        "twig/twig": "^3.32.1"
     },
     "require-dev": {
         "ext-dom": "*",
         "doctrine/doctrine-bundle": "^3.4",
-        "phil/media-bundle": "^0.4@dev || ^0.5@dev || ^0.6@dev",
+        "phil/media-bundle": "^0.7@dev",
         "phil/privacy-bundle": "^0.6@dev",
-        "phil/settings-bundle": "^0.2@dev || ^0.3@dev",
+        "phil/settings-bundle": "^0.4@dev",
+        "phil/user-blocks": "^0.1@dev",
         "phil/ux-kit-bundle": ">=0.5.0-alpha <1.0",
-        "phil/ux-kit-shadcn": ">=0.1.0-alpha <1.0",
         "php-webdriver/webdriver": "^1.16",
         "phpunit/phpunit": "^13.4",
         "symfony/asset-mapper": "^8.2",
@@ -76,8 +76,8 @@
         "phil/media-bundle": "For images of the site's emojis kept as media",
         "phil/privacy-bundle": "For a member's reactions in the export and the erasure of their data",
         "phil/settings-bundle": "For the visibility chosen among the settings of the site",
+        "phil/user-blocks": "Keeps a member from reacting to the content of a member when either blocks the other, through phil_reactions.user_blocks",
         "phil/ux-kit-bundle": "For the recipes ReactionButton and ReactionPicker, through the Symfony UX Toolkit",
-        "phil/ux-kit-shadcn": "For the Tailwind versions of the same recipes, through the Symfony UX Toolkit",
         "symfony/asset-mapper": "For the Stimulus controllers and the stylesheet without a build step",
         "symfony/messenger": "For the events also sent on the message bus",
         "symfony/security-core": "For the voter attribute and the member of the security token",
@@ -97,7 +97,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }

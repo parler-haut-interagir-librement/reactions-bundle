@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=41869417bd52c792e6947af914214d5fb9cbab4796bda69e13bb36ba3c71fc30 -->
+<!-- phil-dev source-sha256=ed2b1295532738f4ddc722aa9150eaa9df38959ba14df66e5d965bb4f210c223 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,31 @@
 Tous les changements notables de `phil/reactions-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-22
+
+### Ajouté
+
+- `user_blocks` nomme le service `UserBlocks` de `phil/user-blocks`, et `content_authors` le `ContentAuthors` qui donne
+  l'auteur de chaque contenu : un membre ne réagit plus au contenu d'un membre qui le bloque, ou qu'il bloque, refusé
+  comme tout autre refus de l'accès. Le port est `Application\Contract\ReactionInteractions`, l'accès décidant seul
+  par `AllReactions` sans lui.
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/media-bundle` 0.7 et `phil/settings-bundle` 0.4, les versions mineures
+  publiées le 2026-12-18, et aucune plus ancienne.
+
+### Retiré
+
+- Le kit Shadcn n'est plus pris en charge : `phil/ux-kit-shadcn` quitte les dépendances de développement et les
+  suggestions, et les recettes sont testées avec `phil/ux-kit-bundle` seul.
+
+### Sécurité
+
+- Exige `twig/twig` 3.32.1 : la version de sécurité de Twig du 2026-12-21 corrige les avis sur les versions antérieures,
+  qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé), `CVE-2026-156288`, `CVE-2026-156285` et
+  `CVE-2026-156286`.
 
 ## 0.1.5-alpha - 2026-12-18
 
