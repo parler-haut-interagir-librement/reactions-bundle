@@ -6,6 +6,33 @@ All notable changes to `phil/reactions-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-26
+
+### Changed
+
+- **Break.** The bundle requires `phil/ux-kit-bundle` 0.11, whose bundle is to be registered, and names the recipes with
+  its `phil_ux_kit()`. The option `phil_reactions.kit_subdirectory`, the class `KitComponents` and
+  the method `kit()` of the component are gone: write `phil_ux_kit.components.subdirectory` in place of the option, and
+  `phil_ux_kit()` in place of `this.kit()` in a template that replaces one of the bundle.
+- The recipes the templates call are declared in `composer.json`: the kit logs those the application has not installed,
+  with the commands that install them.
+- The development requirements accept `phil/privacy-bundle` 0.7, the minor version its main branch opens, as well as
+  0.6.
+- The development requirements name `phil/bench`, which runs the benchmarks.
+
+### Fixed
+
+- SecurityBundle is found when it is registered, whatever the order of the bundles. With `phil_reactions.access` left to
+  `null`, its voters are asked: reacting was refused to everyone. `TokenCurrentMember` named in `current_member` is
+  registered: the container stopped on a service that did not exist. After the upgrade, an application with
+  SecurityBundle that left `current_member` unset names it, as [The member](doc/installation.md#the-member) says: the
+  container is not built without it.
+
+### Security
+
+- Refuses `phil/media-bundle` before 0.8.0-alpha, its latest security release, when installed; earlier versions are no
+  longer accepted.
+
 ## 0.2.0-alpha - 2026-12-22
 
 ### Added

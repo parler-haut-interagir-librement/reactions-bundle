@@ -25,6 +25,7 @@
         "doctrine/dbal": "^4.6",
         "doctrine/orm": "^3.8",
         "phil/resource": "^0.1.1@dev",
+        "phil/ux-kit-bundle": "^0.11@dev",
         "psr/clock": "^1.0",
         "psr/event-dispatcher": "^1.0",
         "symfony/config": "^8.2",
@@ -45,11 +46,11 @@
     "require-dev": {
         "ext-dom": "*",
         "doctrine/doctrine-bundle": "^3.4",
-        "phil/media-bundle": "^0.7@dev",
-        "phil/privacy-bundle": "^0.6@dev",
+        "phil/bench": "^0.1@dev",
+        "phil/media-bundle": "^0.8@dev",
+        "phil/privacy-bundle": "^0.6@dev || ^0.7@dev",
         "phil/settings-bundle": "^0.4@dev",
         "phil/user-blocks": "^0.1@dev",
-        "phil/ux-kit-bundle": ">=0.5.0-alpha <1.0",
         "php-webdriver/webdriver": "^1.16",
         "phpunit/phpunit": "^13.4",
         "symfony/asset-mapper": "^8.2",
@@ -64,12 +65,14 @@
         "symfony/http-kernel": "^8.2.2",
         "symfony/messenger": "^8.2",
         "symfony/panther": "^2.4",
+        "symfony/security-bundle": "^8.2.2",
         "symfony/security-core": "^8.2.2",
         "symfony/stimulus-bundle": "^3.9",
         "symfony/twig-bundle": "^8.2",
         "twig/extra-bundle": "^3.31"
     },
     "conflict": {
+        "phil/media-bundle": "<0.8",
         "symfony/security-core": "<8.2.2"
     },
     "suggest": {
@@ -77,7 +80,6 @@
         "phil/privacy-bundle": "For a member's reactions in the export and the erasure of their data",
         "phil/settings-bundle": "For the visibility chosen among the settings of the site",
         "phil/user-blocks": "Keeps a member from reacting to the content of a member when either blocks the other, through phil_reactions.user_blocks",
-        "phil/ux-kit-bundle": "For the recipes ReactionButton and ReactionPicker, through the Symfony UX Toolkit",
         "symfony/asset-mapper": "For the Stimulus controllers and the stylesheet without a build step",
         "symfony/messenger": "For the events also sent on the message bus",
         "symfony/security-core": "For the voter attribute and the member of the security token",
@@ -97,7 +99,13 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.3.x-dev"
+        },
+        "phil-ux-kit": {
+            "recipes": [
+                "reaction-button",
+                "reaction-picker"
+            ]
         }
     }
 }

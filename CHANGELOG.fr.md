@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=ed2b1295532738f4ddc722aa9150eaa9df38959ba14df66e5d965bb4f210c223 -->
+<!-- phil-dev source-sha256=64bf495a77cdaf984bcdb2678a345b911c5eeb9d690a982f87c50cf0d7992197 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,33 @@
 Tous les changements notables de `phil/reactions-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-26
+
+### Modifié
+
+- **Rupture.** Le bundle exige `phil/ux-kit-bundle` 0.11, dont le bundle est à enregistrer, et nomme les recettes par
+  son `phil_ux_kit()`. L'option `phil_reactions.kit_subdirectory`, la classe `KitComponents` et
+  la méthode `kit()` du composant disparaissent : écrivez `phil_ux_kit.components.subdirectory` à la place de l'option, et
+  `phil_ux_kit()` à la place de `this.kit()` dans un gabarit qui remplace l'un de ceux du bundle.
+- Les recettes qu'appellent les gabarits sont déclarées dans `composer.json` : le kit journalise celles que
+  l'application n'a pas installées, avec les commandes qui les installent.
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Corrigé
+
+- SecurityBundle est trouvé quand il est enregistré, quel que soit l'ordre des bundles. Avec `phil_reactions.access`
+  laissé à `null`, ses *voters* sont consultés : réagir était refusé à tout le monde. `TokenCurrentMember` nommé dans
+  `current_member` est inscrit : le conteneur s'arrêtait sur un service qui n'existait pas. Après la mise à niveau, une
+  application avec SecurityBundle qui n'a pas défini `current_member` le nomme, comme le dit
+  [Le membre](doc/installation.md#le-membre) : le conteneur n'est pas construit sans lui.
+
+### Sécurité
+
+- Refuse `phil/media-bundle` avant la 0.8.0-alpha, sa dernière version de sécurité, quand il est installé ; les versions
+  antérieures ne sont plus acceptées.
 
 ## 0.2.0-alpha - 2026-12-22
 
